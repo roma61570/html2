@@ -1,34 +1,183 @@
-* { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  min-width: 1100px;
+  min-width: 1366px;
+  height: 768px;
+  font-family: Verdana, Geneva, sans-serif;
   color: #fff;
-  background: #00130e url("assets/background.jpg") center top / cover fixed no-repeat;
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000 url("background.jpg") center top no-repeat;
 }
-.page { width: 1060px; margin: 0 auto; padding-top: 48px; }
-.header { height: 90px; }
-.logo { float: left; display: block; height: 48px; color: #fff; text-decoration: none; }
-.logo-icon { float: left; display: block; width: 46px; height: 44px; object-fit: contain; margin-right: 14px; }
-.logo-name { float: left; font-size: 30px; line-height: 26px; font-weight: 700; letter-spacing: .3px; }
-.contacts { float: right; padding-top: 6px; text-align: right; font-size: 18px; line-height: 23px; }
-.contacts a { display: block; color: #fff; text-decoration: none; }
-.tours { width: 1060px; }
-.tour { float: left; width: 311px; height: 298px; margin: 0 65px 0 0; text-align: center; }
-.tour:nth-child(3n) { margin-right: 0; }
-.tour:nth-child(n+4) { margin-top: 0; }
-.tour a { display: block; color: #fff; text-decoration: none; }
-.tour img { display: block; width: 311px; height: 204px; object-fit: cover; border: 2px solid #eee; }
-.tour-title { display: block; padding-top: 17px; font-size: 18px; line-height: 22px; }
-.tour:hover .tour-title, .tour:focus-within .tour-title { color: #f15a24; }
-.featured .price { display: none; }
-.featured:hover .price, .featured:focus-within .price {
-  display: block; position: relative; height: 64px; margin-top: -64px;
-  padding: 12px 20px; background: #f15a24; text-align: left;
+
+a {
+  color: #fff;
+  text-decoration: none;
 }
-.price small { display: block; font-size: 10px; line-height: 13px; }
-.price strong { display: block; font-size: 20px; line-height: 22px; font-weight: 400; }
-.details { position: absolute; right: 40px; top: 31px; font-size: 14px; line-height: 18px; }
-.details::after { content: ""; position: absolute; right: -17px; top: 5px; width: 7px; height: 7px; border-top: 2px solid #fff; border-right: 2px solid #fff; transform: rotate(45deg); }
-footer { clear: both; padding-top: 0; text-align: center; font-size: 13px; line-height: 16px; }
-@media (max-width: 1100px) { .page { margin-left: 20px; margin-right: 20px; } }
+
+/* clearfix для блоков с float-детьми */
+.header::after,
+.tours::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Контент фиксированной ширины по центру */
+.page {
+  width: 1064px;
+  margin: 0 auto;
+  padding-top: 47px;
+}
+
+/* ---------- Шапка ---------- */
+.header {
+  height: 92px; /* до верха карточек (139px от верха страницы) */
+}
+
+.logo {
+  float: left;
+  display: block;
+  height: 46px;
+}
+
+.logo-icon {
+  float: left;
+  width: 46px;
+  height: 43px;
+  margin-top: 3px;
+  background: url("logo-icon.png") no-repeat;
+}
+
+.logo-name {
+  float: left;
+  margin-left: 14px;
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: bold;
+}
+
+.logo-sub {
+  display: block;
+  font-size: 17px;
+  line-height: 18px;
+  letter-spacing: 1px;
+}
+
+.contacts {
+  float: right;
+  margin-top: 7px;
+  font-size: 18px;
+  line-height: 22px;
+  text-align: right;
+}
+
+.contacts a {
+  display: block;
+}
+
+/* ---------- Карточки ---------- */
+.tour {
+  float: left;
+  width: 312px;
+  height: 258px;
+  margin: 0 64px 40px 0;
+}
+
+.tour:nth-child(3n) {
+  margin-right: 0;
+}
+
+.tour a {
+  position: relative;
+  display: block;
+}
+
+.tour img {
+  display: block;
+  width: 312px;
+  height: 204px;
+  border: 2px solid #fff;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.75);
+}
+
+.tour-title {
+  display: block;
+  font-size: 18px;
+  line-height: 54px;
+  text-align: center;
+}
+
+/* Плашка с ценой: видна только при наведении */
+.price {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: 54px; /* поднимаем над подписью: низ плашки = низ картинки */
+  width: 312px;
+  height: 63px;
+  padding: 11px 22px 0;
+  background: #f26522;
+}
+
+.price small {
+  display: block;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.price strong {
+  display: block;
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: normal;
+}
+
+.details {
+  position: absolute;
+  right: 40px;
+  bottom: 14px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* Стрелочка через псевдоэлемент */
+.details::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: -17px;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  transform: rotate(45deg);
+}
+
+/* ---------- Hover ---------- */
+.tour a:hover .price {
+  display: block;
+}
+
+.tour a:hover .tour-title,
+.contacts a:hover {
+  color: #f26522;
+}
+
+.logo:hover {
+  color: #f26522;
+}
+
+.logo:hover .logo-icon {
+  background-image: url("logo-icon-hover.png");
+}
+
+/* ---------- Подвал ---------- */
+.footer {
+  clear: both;
+  font-size: 12px;
+  line-height: 12px;
+  text-align: center;
+}
