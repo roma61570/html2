@@ -9,7 +9,7 @@ body {
   height: 768px;
   font-family: Verdana, Geneva, sans-serif;
   color: #fff;
-  background: #000 url("background.jpg") center top no-repeat;
+  background: #000 url("assets/background.jpg") center top no-repeat;
 }
 
 a {
